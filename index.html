@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Μια ζωή, μια ιστορία</title>
+<meta name="theme-color" content="#6A1B9A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Μια ζωή">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--c:#6A1B9A;--fg:#fff;--lt:#F1E6FB;--dk:#4A1680}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#FFFDF8;color:#222;font-size:19px;line-height:1.55}
+.wrap{max-width:680px;margin:0 auto;padding:14px 14px 40px}
+h2{font-size:26px;margin:18px 0 8px;color:var(--dk)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:17px;font-size:21px;font-weight:700;margin:10px 0;cursor:pointer;color:var(--fg);background:var(--c);font-family:inherit}
+.btn.light{background:#fff;color:var(--dk);border:3px solid var(--c)}
+.btn.gold{background:#FFC400;color:#3A2A00}
+.btn.small{display:inline-block;width:auto;padding:10px 14px;font-size:17px;margin:6px 6px 6px 0;font-weight:600}
+.btn.del{background:#fff;color:#C62828;border:2px solid #C62828}
+.row{display:flex;gap:10px}
+.row .btn{flex:1}
+.hero{background:linear-gradient(150deg,#6A1B9A 0%,#3949AB 50%,#00ACC1 100%);color:#fff;border-radius:24px;padding:24px 18px 18px;text-align:center;margin-bottom:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hero h1{color:#FFD54F;font-size:40px;margin:2px 0 6px}
+.hero p{margin:6px 0;font-size:19px}
+.hero .icon{font-size:56px;line-height:1}
+.rainbow{display:flex;height:12px;border-radius:8px;overflow:hidden;margin:14px 0 2px}
+.rainbow i{flex:1}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:14px;flex-wrap:wrap}
+.dots i{width:24px;height:24px;border-radius:50%;display:block;border:3px solid #fff}
+.person{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;margin:10px 0;cursor:pointer;color:#fff;font-size:22px;font-weight:700}
+.person .av{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.person small{display:block;font-size:16px;font-weight:400}
+.head{background:var(--c);color:var(--fg);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.head b{font-size:20px;display:block}
+.q{font-size:26px;line-height:1.35;font-weight:700;color:var(--dk);margin:6px 0 14px}
+textarea,input[type=text]{width:100%;font-size:20px;padding:14px;border:3px solid #d8cfc8;border-radius:14px;font-family:inherit;line-height:1.5;background:#fff;color:#222}
+textarea{min-height:170px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--c)}
+.or{text-align:center;color:#888;margin:6px 0}
+.mic.rec{background:#C62828;color:#fff;animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.75}}
+.lesson{background:var(--lt);border-left:8px solid var(--c);border-radius:0 14px 14px 0;padding:14px 16px;margin:16px 0;color:var(--dk)}
+.note{font-size:18px;color:var(--dk);background:var(--lt);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.bar{height:16px;background:#eee;border-radius:10px;overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;background:#FFC400}
+.chap{padding:16px;border-radius:16px;margin:9px 0;cursor:pointer;font-size:21px;font-weight:700}
+.chap small{display:block;font-weight:400;font-size:16px}
+.photo{max-width:100%;border-radius:14px;margin-top:10px;display:block}
+audio{width:100%;margin-top:10px}
+.saved{font-size:15px;color:#2E7D32;min-height:22px}
+.box{border:3px solid var(--lt);border-radius:18px;padding:12px;margin:12px 0}
+.box .lbl{font-size:16px;color:var(--dk);font-weight:700;margin-bottom:6px}
+.foot{text-align:center;font-size:13px;color:#a09890;margin-top:34px}
+.foot a{color:#a09890;text-decoration:none}
+.chapter{border-top:8px solid var(--cc);padding-top:6px;margin-top:26px}
+.chapter h2{color:var(--cc)}
+.bq{margin:14px 0 20px}
+.bq .qq{font-weight:700;color:#444;font-size:20px}
+.bq p{margin:6px 0;white-space:pre-wrap}
+.voicetag{display:none;font-style:italic;color:#777}
+.lessons li{margin:8px 0;font-size:20px}
+.err{color:#C62828;font-size:16px;min-height:20px}
+@media print{
+ .noprint{display:none!important}
+ body{background:#fff;font-size:14pt}
+ .bq{break-inside:avoid}
+ .chapter{break-before:page}
+ audio{display:none}
+ .voicetag{display:block}
+ .chapter{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="foot noprint">© Christos S Magides · <a id="mailme" href="#">✏️ Γράψε μου</a></div>
+
+<script>
+const CH=[
+ {t:"Οι ρίζες μου",c:"#8D4E1F",fg:"#fff",lt:"#F6E9DF",dk:"#5A2E0E",l:"Κανείς δεν ξεκινά από το μηδέν. Ξεκινάμε από όσους ήρθαν πριν από εμάς."},
+ {t:"Τα παιδικά μου χρόνια",c:"#F57C00",fg:"#fff",lt:"#FFF0E0",dk:"#8A4300",l:"Το παιδί που ήμασταν ζει ακόμα μέσα μας και μας θυμίζει να χαιρόμαστε τα μικρά."},
+ {t:"Σχολείο και μάθηση",c:"#2E9E3A",fg:"#fff",lt:"#E5F6E6",dk:"#1B5E20",l:"Η μάθηση δεν τελειώνει με το σχολείο. Κρατά όσο κρατά και η περιέργειά μας."},
+ {t:"Τα νιάτα μου",c:"#D81B7A",fg:"#fff",lt:"#FCE4F0",dk:"#880E4F",l:"Τα λάθη της νιότης δεν είναι ντροπή. Είναι ο πρώτος μας δάσκαλος."},
+ {t:"Αγάπη",c:"#E0262C",fg:"#fff",lt:"#FDE7E7",dk:"#8E1418",l:"Η αγάπη δεν είναι μόνο συναίσθημα. Είναι απόφαση που ανανεώνεται κάθε μέρα.",n:"Αν έζησε μόνος, σκέψου όποιον αγάπησε βαθιά: φίλο, συγγενή ή σύντροφο."},
+ {t:"Δουλειά και δημιουργία",c:"#1565C0",fg:"#fff",lt:"#E3EEFB",dk:"#0D3C78",l:"Η δουλειά δεν φτιάχνει μόνο πράγματα. Φτιάχνει κι εμάς τους ίδιους."},
+ {t:"Οικογένεια και παιδιά",c:"#0EA5D9",fg:"#fff",lt:"#E0F5FC",dk:"#075E7D",l:"Η οικογένεια είναι το σχολείο όπου μαθαίνουμε όλοι, μεγάλοι και μικροί."},
+ {t:"Οι δύσκολες ώρες",c:"#5F6B73",fg:"#fff",lt:"#ECEFF1",dk:"#37424A",l:"Οι δύσκολες ώρες δεν κρατούν για πάντα. Αφήνουν όμως πίσω τους δύναμη και κατανόηση.",n:"Απάντησε μόνο αν θέλεις. Κάθε ερώτηση μπορεί να παραλειφθεί."},
+ {t:"Χαρές και ευγνωμοσύνη",c:"#E0A800",fg:"#3A2A00",lt:"#FFF6D6",dk:"#6B5000",l:"Η χαρά δεν είναι κάπου μακριά. Βρίσκεται σε όσα ήδη έχουμε, όταν τα προσέχουμε."},
+ {t:"Η σοφία που αφήνω",c:"#7B2FBE",fg:"#fff",lt:"#F1E6FB",dk:"#4A1680",l:"Η σοφία δεν χάνεται όταν τη μοιραζόμαστε. Πολλαπλασιάζεται."}
+];
+const Q=[
+[0,"Πού γεννήθηκες και πώς ήταν ο τόπος σου τότε;","Ο τόπος μας μας πλάθει πριν καν το καταλάβουμε."],
+[0,"Πώς ήταν οι γονείς σου; Τι σου έμαθε ο καθένας χωρίς να σου το πει ποτέ με λόγια;","Τα παιδιά μαθαίνουν από όσα κάνουμε, όχι από όσα λέμε."],
+[0,"Τι ξέρεις για τους παππούδες σου και για το πώς ζούσαν;","Κουβαλάμε μέσα μας κομμάτια ανθρώπων που ίσως δεν γνωρίσαμε ποτέ."],
+[0,"Ποια ιστορία της οικογένειας λέγεται ξανά και ξανά στο τραπέζι;","Οι ιστορίες κρατούν μια οικογένεια ενωμένη."],
+[0,"Ποιο φαγητό, τραγούδι ή έθιμο του σπιτιού σου θα ήθελες να μη χαθεί ποτέ;","Η παράδοση ζει όσο κάποιος τη συνεχίζει."],
+[0,"Ποια συμβουλή των γονιών σου κράτησες σε όλη σου τη ζωή;","Μία σωστή συμβουλή μπορεί να οδηγεί έναν άνθρωπο για μια ολόκληρη ζωή."],
+[1,"Ποια είναι η πρώτη σου ανάμνηση;","Όσα μένουν στη μνήμη ενός παιδιού δείχνουν τι είχε σημασία γι' αυτό."],
+[1,"Με τι έπαιζες και ποιοι ήταν οι φίλοι σου;","Η χαρά δεν χρειάζεται ακριβά πράγματα, χρειάζεται συντροφιά."],
+[1,"Ποια ήταν η πιο ευτυχισμένη μέρα των παιδικών σου χρόνων;","Οι ευτυχισμένες μέρες είναι συνήθως απλές μέρες."],
+[1,"Τι σε φόβιζε όταν ήσουν μικρός και πώς το ξεπέρασες;","Οι περισσότεροι φόβοι μικραίνουν όταν τους κοιτάξουμε κατάματα."],
+[1,"Τι ονειρευόσουν να γίνεις όταν μεγαλώσεις;","Ένα όνειρο που δεν έγινε πραγματικότητα συχνά άνοιξε άλλον δρόμο."],
+[2,"Ποιος δάσκαλος σε σημάδεψε και γιατί;","Ένας άνθρωπος που πιστεύει σε σένα μπορεί να αλλάξει την πορεία σου."],
+[2,"Ποιο μάθημα αγαπούσες και ποιο σε δυσκόλευε;","Αυτό που μας δυσκολεύει δεν μας ορίζει."],
+[2,"Ποια σκανταλιά ή ποιο αστείο θυμάσαι από το σχολείο;","Το γέλιο κάνει τις αναμνήσεις να κρατούν για πάντα."],
+[2,"Τι έμαθες από τη ζωή που δεν το διδάσκει κανένα βιβλίο;","Η ζωή είναι ο μεγαλύτερος δάσκαλος, αρκεί να προσέχουμε."],
+[2,"Αν ξαναπήγαινες στο σχολείο, τι θα έκανες διαφορετικά;","Ποτέ δεν είναι αργά για να μάθεις κάτι καινούριο."],
+[3,"Πώς ήταν να είσαι νέος στην εποχή σου; Τι άλλαξε από τότε;","Κάθε γενιά έχει τις δυσκολίες της. Όποιος τις γνωρίζει καταλαβαίνει τους νέους πιο εύκολα."],
+[3,"Ποια ήταν η πρώτη μεγάλη απόφαση που πήρες μόνος σου;","Το θάρρος να αποφασίσεις μετρά πιο πολύ από το να αποφασίσεις τέλεια."],
+[3,"Ποιο ταξίδι ή ποια περιπέτεια δεν ξεχνάς ποτέ;","Όταν βγαίνουμε από τα γνωστά, γνωρίζουμε καλύτερα τον εαυτό μας."],
+[3,"Ποιος φίλος στάθηκε δίπλα σου στα νιάτα σου;","Ένας αληθινός φίλος αξίζει περισσότερο από πολλούς γνωστούς."],
+[3,"Τι θα έλεγες σήμερα στον εαυτό σου όταν ήταν είκοσι χρονών;","Με τα χρόνια βλέπουμε πως πολλά που μας τρόμαζαν δεν ήταν τόσο σπουδαία."],
+[4,"Πώς γνώρισες τον άνθρωπο που αγάπησες περισσότερο;","Οι μεγάλες αγάπες συχνά ξεκινούν από μια τυχαία στιγμή."],
+[4,"Τι σε κέρδισε σε αυτόν τον άνθρωπο;","Αυτό που μας κερδίζει αληθινά είναι η καρδιά, όχι η εικόνα."],
+[4,"Ποια δύσκολη στιγμή περάσατε μαζί και πώς τα καταφέρατε;","Μια σχέση δυναμώνει όταν δύο άνθρωποι αντιμετωπίζουν το πρόβλημα μαζί, όχι ο ένας τον άλλον."],
+[4,"Τι έμαθες για την αγάπη με τα χρόνια;","Η αγάπη φαίνεται στις μικρές καθημερινές φροντίδες."],
+[4,"Τι συμβουλή θα έδινες σε ένα νέο ζευγάρι;","Η υπομονή και ο σεβασμός κρατούν μια σχέση περισσότερο από το πάθος."],
+[5,"Ποια ήταν η πρώτη σου δουλειά και τι έκανες με τα πρώτα σου χρήματα;","Το πρώτο μεροκάματο μας μαθαίνει την αξία του κόπου."],
+[5,"Ποια δουλειά αγάπησες περισσότερο και γιατί;","Όταν αγαπάς αυτό που κάνεις, ο κόπος γίνεται χαρά."],
+[5,"Ποιος άνθρωπος σε βοήθησε στη δουλειά χωρίς να το περιμένεις;","Η βοήθεια έρχεται συχνά από εκεί που δεν την περιμένουμε."],
+[5,"Ποια αποτυχία σε δίδαξε περισσότερο από κάθε επιτυχία;","Η αποτυχία είναι μάθημα, όχι τέλος."],
+[5,"Τι δημιούργησες με τα χέρια ή το μυαλό σου που σε κάνει περήφανο;","Ό,τι φτιάχνουμε με αγάπη μένει και μετά από εμάς."],
+[5,"Τι σημαίνει για σένα «τίμια δουλειά»;","Το καλό όνομα χτίζεται σε χρόνια και χάνεται σε μια στιγμή."],
+[6,"Πώς ένιωσες όταν έγινες γονιός; Αν δεν έγινες, ποιο παιδί ή ποιον νέο άνθρωπο βοήθησες να μεγαλώσει;","Το να φροντίζεις κάποιον σε αλλάζει περισσότερο από οτιδήποτε άλλο."],
+[6,"Ποια αστεία ή τρυφερή στιγμή με τα παιδιά θυμάσαι πιο συχνά;","Οι πιο πολύτιμες στιγμές δεν φωτογραφήθηκαν ποτέ."],
+[6,"Τι προσπάθησες να διδάξεις στα παιδιά σου;","Αυτό που κρατούν τα παιδιά είναι το παράδειγμα, όχι η συμβουλή."],
+[6,"Τι έμαθες εσύ από τα παιδιά σου;","Τα παιδιά μας δείχνουν τον κόσμο με καινούρια μάτια."],
+[6,"Τι θέλεις να ξέρουν τα εγγόνια σου για την οικογένειά τους;","Όποιος ξέρει από πού έρχεται στέκεται πιο σταθερά εκεί που πηγαίνει."],
+[7,"Ποια ήταν η πιο δύσκολη περίοδος της ζωής σου;","Όλοι περνούν δύσκολες ώρες. Όταν τις λέμε, ελαφρώνουν."],
+[7,"Τι ή ποιος σε κράτησε όρθιο τότε;","Κανείς δεν σηκώνεται εντελώς μόνος του."],
+[7,"Τι καλό βγήκε τελικά μέσα από εκείνη τη δυσκολία;","Πολλές φορές ό,τι μας λύγισε έγινε αργότερα πηγή δύναμης."],
+[7,"Ποιον άνθρωπο συγχώρεσες ή θα ήθελες να συγχωρέσεις;","Η συγχώρεση ελευθερώνει πρώτα αυτόν που συγχωρεί."],
+[7,"Τι θα έλεγες σε κάποιον που περνά τώρα κάτι παρόμοιο;","Ο πόνος που ξεπεράσαμε γίνεται παρηγοριά για τους άλλους."],
+[8,"Ποιες είναι οι τρεις πιο όμορφες στιγμές της ζωής σου;","Οι ωραίες στιγμές δυναμώνουν κάθε φορά που τις θυμόμαστε."],
+[8,"Για ποια μικρά πράγματα νιώθεις ευγνώμων κάθε μέρα;","Η ευγνωμοσύνη κάνει το λίγο να φτάνει."],
+[8,"Ποιο τραγούδι, βιβλίο ή τόπος σού γεμίζει την καρδιά;","Ο καθένας έχει τα δικά του καταφύγια ψυχής. Αξίζει να τα ξέρουμε."],
+[8,"Ποια καλοσύνη που σου έκαναν δεν ξέχασες ποτέ;","Μια μικρή καλοσύνη μπορεί να ζεσταίνει μια καρδιά για χρόνια."],
+[8,"Ποια καλοσύνη έκανες εσύ και σε χαροποίησε περισσότερο;","Όταν δίνουμε, κερδίζουμε πρώτα εμείς."],
+[9,"Τι πιστεύεις σήμερα που δεν το πίστευες όταν ήσουν νέος;","Η σοφία είναι και το θάρρος να αλλάζεις γνώμη."],
+[9,"Ποιο είναι το μεγαλύτερο μάθημα της ζωής σου;","Κάθε ζωή κρύβει ένα μάθημα που αξίζει να περάσει στους άλλους."],
+[9,"Αν μπορούσες να δώσεις μία μόνο συμβουλή σε όλο τον κόσμο, ποια θα ήταν;","Οι πιο βαθιές αλήθειες χωράνε συνήθως σε μία πρόταση."],
+[9,"Πώς θα ήθελες να σε θυμούνται;","Αυτό που θέλουμε να θυμούνται αύριο μας δείχνει πώς να ζήσουμε σήμερα."],
+[9,"Πες ένα μήνυμα στα εγγόνια σου ή σε όσους θα σε ακούσουν ύστερα από πολλά χρόνια.","Η φωνή μας μπορεί να αγκαλιάσει ανθρώπους που δεν θα γνωρίσουμε ποτέ."]
+];
+const PCOL=["#7B2FBE","#E0262C","#1565C0","#2E9E3A","#F57C00","#D81B7A","#0EA5D9","#8D4E1F"];
+
+const S={};let db=null;
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open('istoria-mou',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>res()}catch(e){res()}})}
+function loadAll(){return new Promise(res=>{if(!db)return res();try{const rq=db.transaction('kv').objectStore('kv').openCursor();rq.onsuccess=e=>{const cu=e.target.result;if(cu){S[cu.key]=cu.value;cu.continue()}else res()};rq.onerror=()=>res()}catch(e){res()}})}
+function save(k,v){const gone=(v===undefined||v===null||v==='');if(gone)delete S[k];else S[k]=v;
+ if(!db)return Promise.resolve();
+ return new Promise(res=>{try{const t=db.transaction('kv','readwrite');const st=t.objectStore('kv');if(gone)st.delete(k);else st.put(v,k);t.oncomplete=res;t.onerror=()=>res()}catch(e){res()}})}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const people=()=>S.people||[];
+const me=()=>people().find(p=>p.id===S.cur);
+const K=x=>S.cur+':'+x;
+const G=x=>S[K(x)];
+function setC(c){const r=document.documentElement.style;r.setProperty('--c',c.c);r.setProperty('--fg',c.fg);r.setProperty('--lt',c.lt);r.setProperty('--dk',c.dk)}
+const MAIN={c:"#6A1B9A",fg:"#fff",lt:"#F1E6FB",dk:"#4A1680"};
+const answeredBy=(id,i)=>{const t=S[id+':t'+i];return !!((t&&t.trim())||S[id+':a'+i]||S[id+':p'+i])};
+const answered=i=>answeredBy(S.cur,i);
+const countBy=id=>Q.reduce((n,q,i)=>n+(answeredBy(id,i)?1:0),0);
+const firstOf=c=>Q.findIndex(q=>q[0]===c);
+const lastOf=c=>{let k=-1;Q.forEach((q,i)=>{if(q[0]===c)k=i});return k};
+const nextQ=()=>{const i=Q.findIndex((q,i)=>!answered(i));return i<0?0:i};
+let rec=null,stream=null,chunks=[],tick=null,urls=[];
+function objUrl(b){const u=URL.createObjectURL(b);urls.push(u);return u}
+function go(fn){if(rec&&rec.state==='recording'){alert('Σταμάτησε πρώτα την ηχογράφηση.');return}urls.forEach(u=>URL.revokeObjectURL(u));urls=[];fn();window.scrollTo(0,0)}
+const rainbow=()=>'<div class="rainbow">'+CH.map(c=>`<i style="background:${c.c}"></i>`).join('')+'</div>';
+const dots=()=>'<div class="dots">'+CH.map((c,k)=>{const d=Q.some((q,i)=>q[0]===k&&answered(i));return `<i style="background:${c.c};border-color:${d?'#FFD54F':'#fff'}"></i>`}).join('')+'</div>';
+
+/* ---------- start: who ---------- */
+function start(){
+ setC(MAIN);
+ const ps=people();
+ $('app').innerHTML=`
+ <div class="hero"><div class="icon">🌳</div><h1>Μια ζωή, μια ιστορία</h1>
+ <p>Η ζωή ενός ανθρώπου, με τα δικά του λόγια και τη φωνή του, δώρο για όσους αγαπά.</p>${rainbow()}</div>
+ ${ps.length?`<h2 style="color:#4A1680">Ποιανού την ιστορία γράφουμε;</h2>`+ps.map((p,n)=>`
+  <div class="person" style="background:${PCOL[n%PCOL.length]}" onclick="pick('${p.id}')">
+   <div class="av">${p.mode==='other'?'🎤':'✍️'}</div>
+   <div>${esc(p.name)}<small>${countBy(p.id)} από 52 απαντήσεις · ${p.mode==='other'?'τον/τη ρωτάμε':'γράφει μόνος/η'}</small></div></div>`).join(''):''}
+ <button class="btn gold" onclick="go(addPerson)">➕ ${ps.length?'Νέα ιστορία για άλλον άνθρωπο':'Ξεκίνα μια ιστορία'}</button>`;
+}
+function pick(id){S.cur=id;save('cur',id);go(home)}
+
+function addPerson(){
+ setC(MAIN);
+ $('app').innerHTML=`
+ <div class="hero"><div class="icon">👤</div><h1 style="font-size:30px">Νέα ιστορία</h1>${rainbow()}</div>
+ <h2 style="color:#4A1680">Ποιανού είναι η ιστορία;</h2>
+ <input type="text" id="nm" placeholder="π.χ. Παππούς Γιώργος">
+ <div class="err" id="er"></div>
+ <h2 style="color:#4A1680">Ποιος κρατά το κινητό;</h2>
+ <button class="btn" style="background:#2E9E3A" id="m1">✍️ Είναι η δική μου ιστορία<br><span style="font-weight:400;font-size:17px">Απαντώ μόνος μου</span></button>
+ <button class="btn" style="background:#1565C0" id="m2">🎤 Ρωτάω κάποιον άλλον<br><span style="font-weight:400;font-size:17px">π.χ. τον παππού ή τη γιαγιά</span></button>
+ <button class="btn light" onclick="go(start)">← Πίσω</button>`;
+ $('nm').oninput=()=>$('er').textContent='';
+ const make=async mode=>{const name=$('nm').value.trim();if(!name){$('er').textContent='Γράψε πρώτα ένα όνομα.';$('nm').focus();return}
+  const id='p'+Date.now();const ps=people().concat([{id,name,mode}]);await save('people',ps);S.cur=id;await save('cur',id);go(home)};
+ $('m1').onclick=()=>make('self');$('m2').onclick=()=>make('other');
+}
+
+/* ---------- person home ---------- */
+function home(){
+ const p=me();if(!p)return start();
+ setC(MAIN);const n=countBy(p.id);
+ $('app').innerHTML=`
+ <div class="hero"><div class="icon">🌳</div><h1 style="font-size:32px">Μια ζωή, μια ιστορία</h1>
+ <p style="font-size:26px;font-weight:700">${esc(p.name)}</p>
+ ${p.mode==='other'?`<p style="font-size:17px">Διάβασε δυνατά την ερώτηση και ηχογράφησε την απάντηση.</p>`:`<p style="font-size:17px">Μία ερώτηση τη φορά. Γράψε ή πες την απάντηση με τη φωνή σου.</p>`}
+ ${dots()}</div>
+ <p style="margin:4px 0 0;color:#4A1680">Απαντήθηκαν <b>${n}</b> από 52 ερωτήσεις.</p>
+ <div class="bar"><i style="width:${Math.round(n/52*100)}%"></i></div>
+ <button class="btn gold" onclick="go(()=>question(nextQ()))">${n?'▶ Συνέχισε':'▶ Ξεκίνα'}</button>
+ <button class="btn" style="background:#1565C0" onclick="go(chapters)">📚 Τα κεφάλαια</button>
+ <button class="btn" style="background:#2E9E3A" onclick="go(book)">📖 Το βιβλίο</button>
+ <button class="btn light" onclick="go(start)">👥 Άλλος άνθρωπος</button>
+ <div style="margin-top:26px;text-align:center">
+  <button class="btn small light" id="rn">✏️ Άλλαξε όνομα</button>
+  <button class="btn small del" id="dl">🗑 Σβήσε αυτή την ιστορία</button></div>`;
+ $('rn').onclick=async()=>{const v=prompt('Νέο όνομα:',p.name);if(v&&v.trim()){p.name=v.trim();await save('people',people());go(home)}};
+ $('dl').onclick=async()=>{if(!confirm('Να σβηστεί ΟΛΗ η ιστορία του/της «'+p.name+'»;'))return;if(!confirm('Είσαι σίγουρος; Δεν γυρίζει πίσω.'))return;
+  for(const k of Object.keys(S))if(k.startsWith(p.id+':'))await save(k,null);
+  await save('people',people().filter(x=>x.id!==p.id));await save('cur',null);go(start)};
+}
+
+function chapters(){
+ setC(MAIN);
+ $('app').innerHTML=`<div class="hero"><h1 style="font-size:32px">Τα κεφάλαια</h1><p>Δέκα εποχές της ζωής.</p>${dots()}</div>`+CH.map((c,k)=>{
+  const idx=Q.map((q,i)=>i).filter(i=>Q[i][0]===k);const d=idx.filter(answered).length;
+  return `<div class="chap" style="background:${c.c};color:${c.fg}" onclick="go(()=>question(${firstOf(k)}))">${k+1}. ${c.t}<small>${d} από ${idx.length} απαντημένες${d===idx.length?' ✓':''}</small></div>`}).join('')+
+ `<button class="btn light" onclick="go(home)">🏠 Αρχική</button>`;
+}
+
+/* ---------- question ---------- */
+function question(i){
+ const p=me(),q=Q[i],k=q[0],c=CH[k];setC(c);
+ const txt=G('t'+i)||'',a=G('a'+i),ph=G('p'+i);
+ $('app').innerHTML=`
+ <div class="head"><b>${k+1}. ${c.t}</b>Ερώτηση ${i+1} από 52 · ${esc(p.name)}</div>
+ ${(c.n&&i===firstOf(k))?`<div class="note">${c.n}</div>`:''}
+ ${p.mode==='other'?`<div class="note">🗣 Διάβασε δυνατά την ερώτηση και πάτα το μικρόφωνο.</div>`:''}
+ <div class="q">${q[1]}</div>
+
+ <div class="box"><div class="lbl">🎤 Με τη φωνή</div>
+  <button class="btn mic" id="mic">${a?'🎤 Ηχογράφησε ξανά':'🎤 Πάτα και μίλα'}</button>
+  ${a?`<audio controls src="${objUrl(a)}"></audio><button class="btn small del" id="da">🗑 Σβήσε τη φωνή</button>`:''}
+ </div>
+
+ <div class="box"><div class="lbl">✍️ Γραπτά</div>
+  <textarea id="ta" placeholder="Γράψε εδώ όσο θέλεις...">${esc(txt)}</textarea>
+  <div class="saved" id="sv"></div>
+  <button class="btn small del" id="dt" style="display:${txt?'inline-block':'none'}">🗑 Σβήσε το κείμενο</button>
+ </div>
+
+ <div class="box"><div class="lbl">📷 Φωτογραφία</div>
+  <label class="btn small light" style="cursor:pointer">${ph?'🔄 Άλλαξε φωτογραφία':'➕ Βάλε φωτογραφία'}<input type="file" accept="image/*" id="ph" hidden></label>
+  ${ph?`<button class="btn small del" id="dp">🗑 Σβήσε τη φωτογραφία</button><img class="photo" src="${ph}">`:''}
+ </div>
+
+ <div class="lesson" id="ls" style="display:${answered(i)?'block':'none'}"><b>Δίδαγμα:</b> ${q[2]}</div>
+ <div class="row" style="margin-top:14px">
+  <button class="btn light" onclick="go(()=>${i>0?`question(${i-1})`:'home()'})">← Πίσω</button>
+  <button class="btn" id="nx" onclick="go(()=>${i===lastOf(k)?`chapterEnd(${k})`:`question(${i+1})`})">${answered(i)?'Επόμενη →':'Παράλειψη →'}</button>
+ </div>
+ <button class="btn light" onclick="go(home)">🏠 Αρχική</button>`;
+ const refresh=()=>{$('ls').style.display=answered(i)?'block':'none';$('nx').textContent=answered(i)?'Επόμενη →':'Παράλειψη →';$('dt').style.display=$('ta').value?'inline-block':'none'};
+ let tm;$('ta').oninput=e=>{clearTimeout(tm);$('sv').textContent='';$('dt').style.display=e.target.value?'inline-block':'none';tm=setTimeout(async()=>{await save(K('t'+i),e.target.value);$('sv').textContent='Αποθηκεύτηκε ✓';refresh()},600)};
+ $('dt').onclick=async()=>{if(!confirm('Να σβηστεί όλο το κείμενο αυτής της απάντησης;'))return;clearTimeout(tm);$('ta').value='';await save(K('t'+i),null);$('sv').textContent='Σβήστηκε';refresh()};
+ $('mic').onclick=()=>toggleRec(i);
+ if($('da'))$('da').onclick=async()=>{if(confirm('Να σβηστεί η ηχογράφηση;')){await save(K('a'+i),null);go(()=>question(i))}};
+ if($('dp'))$('dp').onclick=async()=>{if(confirm('Να σβηστεί η φωτογραφία;')){await save(K('p'+i),null);go(()=>question(i))}};
+ $('ph').onchange=e=>{const f=e.target.files[0];if(f)shrink(f).then(async d=>{await save(K('p'+i),d);go(()=>question(i))})};
+}
+
+async function toggleRec(i){
+ const b=$('mic');
+ if(rec&&rec.state==='recording'){rec.stop();return}
+ if(G('a'+i)&&!confirm('Η νέα ηχογράφηση θα αντικαταστήσει την παλιά. Συνεχίζουμε;'))return;
+ if(!navigator.mediaDevices||!window.MediaRecorder){alert('Εδώ δεν επιτρέπεται ηχογράφηση. Γράψε την απάντηση ή πάτησε το μικροφωνάκι του πληκτρολογίου.');return}
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){alert('Χρειάζεται να επιτρέψεις τη χρήση του μικροφώνου.');return}
+ const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
+ rec=new MediaRecorder(stream,mt?{mimeType:mt}:undefined);chunks=[];
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ rec.onstop=async()=>{clearInterval(tick);stream.getTracks().forEach(t=>t.stop());
+  const blob=new Blob(chunks,{type:rec.mimeType||mt||'audio/webm'});rec=null;
+  if(blob.size)await save(K('a'+i),blob);go(()=>question(i))};
+ rec.start(1000);
+ const st=Date.now();b.classList.add('rec');
+ const show=()=>{const s=Math.floor((Date.now()-st)/1000);b.textContent='⏹ Σταμάτα · '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+ show();tick=setInterval(show,1000);
+}
+
+function shrink(file){return new Promise(res=>{const img=new Image();const u=URL.createObjectURL(file);
+ img.onload=()=>{const m=1200,r=Math.min(1,m/Math.max(img.width,img.height));const cv=document.createElement('canvas');
+  cv.width=Math.round(img.width*r);cv.height=Math.round(img.height*r);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+  URL.revokeObjectURL(u);res(cv.toDataURL('image/jpeg',0.82))};
+ img.onerror=()=>{URL.revokeObjectURL(u);alert('Δεν μπόρεσα να ανοίξω τη φωτογραφία.')};img.src=u})}
+
+function chapterEnd(k){
+ const c=CH[k];setC(c);const L=G('L'+k)||'';
+ $('app').innerHTML=`
+ <div class="head"><b>Τέλος του κεφαλαίου ${k+1} · ${c.t}</b>Μπράβο! 🌟</div>
+ <div class="q">Τι δίδαγμα αφήνει αυτή η εποχή της ζωής;</div>
+ <textarea id="ta" placeholder="Γράψε το δίδαγμα με δικά σου λόγια...">${esc(L)}</textarea>
+ <div class="saved" id="sv"></div>
+ <button class="btn small del" id="dt" style="display:${L?'inline-block':'none'}">🗑 Σβήσε</button>
+ <div class="lesson"><b>Ένα δίδαγμα που προτείνουμε:</b><br>${c.l}</div>
+ <button class="btn light" id="use">👍 Κράτα αυτό το δίδαγμα</button>
+ <div class="row"><button class="btn light" onclick="go(()=>question(${lastOf(k)}))">← Πίσω</button>
+ <button class="btn" onclick="go(()=>${k<CH.length-1?`question(${firstOf(k+1)})`:'book()'})">${k<CH.length-1?'Επόμενο κεφάλαιο →':'Το βιβλίο →'}</button></div>
+ <button class="btn light" onclick="go(home)">🏠 Αρχική</button>`;
+ let tm;$('ta').oninput=e=>{clearTimeout(tm);$('dt').style.display=e.target.value?'inline-block':'none';tm=setTimeout(async()=>{await save(K('L'+k),e.target.value);$('sv').textContent='Αποθηκεύτηκε ✓'},600)};
+ $('dt').onclick=async()=>{clearTimeout(tm);$('ta').value='';await save(K('L'+k),null);$('dt').style.display='none';$('sv').textContent='Σβήστηκε'};
+ $('use').onclick=async()=>{$('ta').value=c.l;await save(K('L'+k),c.l);$('dt').style.display='inline-block';$('sv').textContent='Αποθηκεύτηκε ✓'};
+}
+
+/* ---------- book ---------- */
+function bookHTML(audioSrc){
+ const p=me();
+ const d=new Date().toLocaleDateString('el-GR',{day:'numeric',month:'long',year:'numeric'});
+ let h=`<div class="hero" style="padding:44px 20px"><div class="icon">🌳</div><h1>Μια ζωή, μια ιστορία</h1><p style="font-size:30px;font-weight:700;margin:6px 0">${esc(p.name)}</p><p>${d}</p>${rainbow()}</div>`;
+ const les=[];
+ CH.forEach((c,k)=>{
+  const items=Q.map((q,i)=>[q,i]).filter(x=>x[0][0]===k&&answered(x[1]));
+  if(!items.length)return;
+  les.push([c,(G('L'+k)||'').trim()||c.l]);
+  h+=`<section class="chapter" style="--cc:${c.c}"><h2>${k+1}. ${c.t}</h2>`;
+  items.forEach(([q,i])=>{const t=(G('t'+i)||'').trim();
+   h+=`<div class="bq"><div class="qq">${q[1]}</div>${t?`<p>${esc(t)}</p>`:''}`+
+   (G('p'+i)?`<img class="photo" src="${G('p'+i)}">`:'')+
+   (G('a'+i)?`<audio controls src="${audioSrc(G('a'+i))}"></audio><span class="voicetag">🎤 Η απάντηση είναι ηχογραφημένη στο ψηφιακό βιβλίο.</span>`:'')+`</div>`});
+  h+=`</section>`});
+ if(les.length)h+=`<section class="chapter" style="--cc:#6A1B9A"><h2>Τα διδάγματα της ζωής ${p.mode==='other'?'του/της':'μου'}</h2><ol class="lessons">`+
+  les.map(([c,l])=>`<li><span style="color:${c.c};font-weight:700">${c.t}:</span> ${esc(l)}</li>`).join('')+`</ol></section>`;
+ else h+=`<p>Δεν υπάρχουν ακόμα απαντήσεις. Απάντησε σε μερικές ερωτήσεις και το βιβλίο θα γεμίσει.</p>`;
+ return h;
+}
+function book(){
+ setC(MAIN);
+ $('app').innerHTML=`<div class="noprint">
+  <button class="btn gold" onclick="window.print()">🖨 Τύπωσε ή αποθήκευσε σε PDF</button>
+  <button class="btn" style="background:#1565C0" id="dl">📩 Κατέβασε το βιβλίο με τη φωνή</button>
+  <button class="btn light" onclick="go(home)">🏠 Αρχική</button></div>`+bookHTML(objUrl);
+ $('dl').onclick=exportBook;
+}
+function toData(b){return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}
+async function exportBook(){
+ const p=me(),map=new Map();for(let i=0;i<Q.length;i++){const a=G('a'+i);if(a)map.set(a,await toData(a))}
+ const css=document.querySelector('style').textContent;
+ const html=`<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Μια ζωή, μια ιστορία - ${esc(p.name)}</title><style>${css}</style></head><body><div class="wrap">${bookHTML(b=>map.get(b))}</div></body></html>`;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+ a.download='Μια ζωή μια ιστορία - '+p.name.replace(/[\\/:*?"<>|]/g,'')+'.html';document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+}
+
+(function(){const u='cyp11111',d='gmail.com';$('mailme').href='mailto:'+u+'@'+d+'?body='+encodeURIComponent('Γεια σας κ. Χρίστο,')})();
+openDB().then(loadAll).then(()=>{(me()?home:start)()});
+</script>
+</body>
+</html>
